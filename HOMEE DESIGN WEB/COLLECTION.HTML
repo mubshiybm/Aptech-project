@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collections | Mubshiy Luxury</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#eef1f4;
+  color:#333;
+}
+
+/* ===== HEADER ===== */
+.collection-header{
+  max-width:1200px;
+  margin:50px auto 30px;
+  padding:0 20px;
+}
+
+.collection-header h1{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.collection-header p{
+  opacity:.7;
+}
+
+/* ===== FILTER TABS ===== */
+.tabs{
+  display:flex;
+  gap:15px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+.tabs button{
+  padding:10px 22px;
+  border-radius:25px;
+  border:none;
+  background:#fff;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  transition:.3s;
+}
+
+.tabs button.active,
+.tabs button:hover{
+  background:#f29c6b;
+  color:#fff;
+}
+
+/* ===== COLLECTION GRID ===== */
+.collections{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* ===== COLLECTION CARD ===== */
+.collection-card{
+  position:relative;
+  height:360px;
+  border-radius:25px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 25px 60px rgba(0,0,0,.15);
+  animation:fadeUp .7s ease;
+}
+
+.collection-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.6s;
+}
+
+.collection-card:hover img{
+  transform:scale(1.1);
+}
+
+/* OVERLAY */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.1));
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:30px;
+  color:#fff;
+}
+
+.overlay h3{
+  font-size:22px;
+}
+
+.overlay span{
+  font-size:13px;
+  opacity:.8;
+}
+
+/* VIEW BUTTON */
+.overlay button{
+  margin-top:15px;
+  width:fit-content;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  background:#f29c6b;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== HEADER ===== */
+.shop-header{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  padding:8px 18px;
+  border:none;
+  border-radius:25px;
+  background:#fff;
+  cursor:pointer;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
+  transition:.3s;
+}
+
+.back-btn:hover{
+  background:#f29c6b;
+  color:#fff;
+}
+
+/* CART ICON */
+.cart-icon{
+  position:relative;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.cart-count{
+  position:absolute;
+  top:-6px;
+  right:-10px;
+  background:#f29c6b;
+  color:#fff;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:50%;
+}
+
+/* ===== FILTER BAR ===== */
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.filters select,
+.filters input{
+  padding:10px 15px;
+  border-radius:25px;
+  border:1px solid #ddd;
+  outline:none;
+}
+
+/* ===== PRODUCT GRID ===== */
+.shop-products{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:25px;
+}
+
+.shop-card{
+  background:#fff;
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+  transition:.4s;
+}
+
+.shop-card:hover{
+  transform:translateY(-8px);
+}
+
+.shop-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+.shop-card h4{
+  margin:12px 0 5px;
+}
+
+.shop-card span{
+  color:#f29c6b;
+  font-weight:500;
+}
+
+.shop-card button{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  border:none;
+  background:#f29c6b;
+  color:#fff;
+  border-radius:25px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+  <section class="shop-header">
+ 
+
+ 
+
+<section class="shop-products" id="shopProducts"></section>
+  <button class="back-btn" onclick="goBack()">← Back to Home</button>
+
+<section class="collection-header">
+  <h1 style="font-family: Georgia, 'Times New Roman', Times, serif;">Our Collections</h1>
+  <p style="font-family: Georgia, 'Times New Roman', Times, serif;">Curated luxury interiors crafted for every lifestyle</p>
+
+  <div class="tabs" id="tabs"></div>
+</section>
+
+<section class="collections" id="collections"></section>
+
+<script>
+
+  /* ===== NAVIGATION ===== */
+function goBack(){
+  window.location.href = "SHOP.html";
+}
+
+/* ===== COLLECTION DATA ===== */
+const collectionData = [
+  {
+    title:"Living Room Luxury",
+    type:"living",
+    image:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7",
+    items:12
+  },
+  {
+    title:"Minimal Bedroom",
+    type:"bedroom",
+    image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+    items:9
+  },
+  {
+    title:"Modern Office",
+    type:"office",
+    image:"https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
+    items:7
+  },
+  {
+    title:"Luxury Dining",
+    type:"dining",
+    image:"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6",
+    items:8
+  },
+  {
+    title:"Outdoor Comfort",
+    type:"outdoor",
+    image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+    items:6
+  }
+];
+
+/* ===== CREATE TABS ===== */
+const tabsContainer = document.getElementById("tabs");
+const collectionsEl = document.getElementById("collections");
+
+const types = ["all", ...new Set(collectionData.map(c => c.type))];
+
+types.forEach(type => {
+  const btn = document.createElement("button");
+  btn.textContent = type.toUpperCase();
+  btn.onclick = () => filterCollections(type, btn);
+  if(type === "all") btn.classList.add("active");
+  tabsContainer.appendChild(btn);
+});
+
+/* ===== DISPLAY COLLECTIONS ===== */
+function displayCollections(list){
+  collectionsEl.innerHTML = "";
+  list.forEach(c => {
+    collectionsEl.innerHTML += `
+      <div class="collection-card">
+        <img src="${c.image}">
+        <div class="overlay">
+          <h3>${c.title}</h3>
+          <span>${c.items} items</span>
+          <button onclick="openCollection('${c.type}')">View Collection</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+/* ===== FILTER LOGIC ===== */
+function filterCollections(type, activeBtn){
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  activeBtn.classList.add("active");
+
+  if(type === "all"){
+    displayCollections(collectionData);
+  }else{
+    displayCollections(collectionData.filter(c => c.type === type));
+  }
+}
+
+/* ===== COLLECTION CLICK ===== */
+function openCollection(type){
+  alert("Open " + type + " collection page");
+  // Later: redirect to collection-products.html?type=living
+}
+
+displayCollections(collectionData);
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Mubshiy Luxury</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#eef1f4;
+}
+
+/* ===== HEADER ===== */
+.shop-header{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  padding:8px 18px;
+  border:none;
+  border-radius:25px;
+  background:#fff;
+  cursor:pointer;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
+  transition:.3s;
+}
+
+.back-btn:hover{
+  background:#f29c6b;
+  color:#fff;
+}
+
+/* CART ICON */
+.cart-icon{
+  position:relative;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.cart-count{
+  position:absolute;
+  top:-6px;
+  right:-10px;
+  background:#f29c6b;
+  color:#fff;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:50%;
+}
+
+/* ===== FILTER BAR ===== */
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.filters select,
+.filters input{
+  padding:10px 15px;
+  border-radius:25px;
+  border:1px solid #ddd;
+  outline:none;
+}
+
+/* ===== PRODUCT GRID ===== */
+.shop-products{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:25px;
+}
+
+.shop-card{
+  background:#fff;
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+  transition:.4s;
+}
+
+.shop-card:hover{
+  transform:translateY(-8px);
+}
+
+.shop-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+.shop-card h4{
+  margin:12px 0 5px;
+}
+
+.shop-card span{
+  color:#f29c6b;
+  font-weight:500;
+}
+
+.shop-card button{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  border:none;
+  background:#f29c6b;
+  color:#fff;
+  border-radius:25px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<section class="shop-header">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goBack()">← Back to Home</button>
+
+    <div class="cart-icon" onclick="goToCart()">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+
+  <h1 style="font-family: Georgia, 'Times New Roman', Times, serif;">Shop Furniture</h1>
+
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search products...">
+    <select id="category">
+      <option value="all">All Categories</option>
+      <option value="sofa">Sofa</option>
+      <option value="lamp">Lamp</option>
+      <option value="decor">Decor</option>
+    </select>
+    <select id="sort">
+      <option value="default">Sort by</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+</section>
+
+<section class="shop-products" id="shopProducts"></section>
+
+<script>
+/* ===== NAVIGATION ===== */
+function goBack(){
+  window.location.href = "HOMEDESSIGN.HTML";
+}
+
+function goToCart(){
+  window.location.href = "CARTLIST.HTML";
+}
+
+/* ===== PRODUCT DATA ===== */
+const products = [
+  {
+    name:"Luxury Sofa",
+    price:550,
+    category:"sofa",
+    img:"https://images.unsplash.com/photo-1616627561839-074385245ff6"
+  },
+  {
+    name:"Modern Lamp",
+    price:90000,
+    category:"lamp",
+    img:"https://images.unsplash.com/photo-1616627561839-074385245ff6"
+  },
+   {
+    name:"Modern Lamp",
+    price:90000,
+    category:"lamp",
+    img:"https://images.unsplash.com/photo-1616627561839-074385245ff6"
+  },
+
+  {
+    name:"Indoor Plant",
+    price:60000,
+    category:"decor",
+    img:"https://images.unsplash.com/photo-1598300056393-4aac492f4344"
+  }
+ 
+];
+
+/* ===== CART CORE ===== */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart(){
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartCount();
+}
+
+function addToCart(name, price, img){
+  const existing = cart.find(i => i.name === name);
+  if(existing){
+    existing.qty++;
+  }else{
+    cart.push({name, price, img, qty:1});
+  }
+  saveCart();
+  alert(name + " added to cart");
+}
+
+function updateCartCount(){
+  const count = cart.reduce((sum,i)=>sum+i.qty,0);
+  document.getElementById("cartCount").textContent = count;
+}
+
+/* ===== DISPLAY PRODUCTS ===== */
+const shopProducts = document.getElementById("shopProducts");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const sort = document.getElementById("sort");
+
+function displayProducts(list){
+  shopProducts.innerHTML = "";
+  list.forEach(p => {
+    shopProducts.innerHTML += `
+      <div class="shop-card">
+        <img src="${p.img}">
+        <h4>${p.name}</h4>
+        <span>₦${p.price}</span>
+        <button onclick="addToCart('${p.name}',${p.price},'${p.img}')">
+          Add to Cart
+        </button>
+      </div>
+    `;
+  });
+}
+
+/* ===== FILTER LOGIC ===== */
+function filterProducts(){
+  let filtered = [...products];
+
+  if(category.value !== "all"){
+    filtered = filtered.filter(p => p.category === category.value);
+  }
+
+  if(search.value){
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(search.value.toLowerCase())
+    );
+  }
+
+  if(sort.value === "low"){
+    filtered.sort((a,b) => a.price - b.price);
+  }
+  if(sort.value === "high"){
+    filtered.sort((a,b) => b.price - a.price);
+  }
+
+  displayProducts(filtered);
+}
+
+search.oninput = filterProducts;
+category.onchange = filterProducts;
+sort.onchange = filterProducts;
+
+displayProducts(products);
+updateCartCount();
+</script>
+
+</body>
+</html>

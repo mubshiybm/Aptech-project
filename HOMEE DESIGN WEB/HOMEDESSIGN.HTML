@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interior Design Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#eef1f4;
+  color:#333;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:#fff;
+  padding:18px 30px;
+  border-radius:18px;
+  margin:20px auto;
+  max-width:1200px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.08);
+  position:relative;
+}
+
+.logo{
+  font-weight:600;
+  font-size:18px;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:#555;
+  font-size:14px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+nav a:hover{
+  color:#f29c6b;
+}
+
+.menu-btn{
+  display:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* BUTTON */
+.btn{
+  background:#f29c6b;
+  color:#fff;
+  padding:10px 20px;
+  border-radius:25px;
+  font-size:13px;
+  border:none;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* ===== HERO ===== */
+.hero{
+  max-width:1200px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:25px;
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.12);
+}
+
+.hero-text{
+  background:#2f3540;
+  color:#fff;
+  padding:60px;
+}
+
+.hero-text h1{
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+.hero-text p{
+  font-size:14px;
+  line-height:1.7;
+  opacity:.85;
+}
+
+.hero-img{
+  background-size:cover;
+  background-position:center;
+  transition:.6s;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  max-width:1200px;
+  margin:70px auto;
+  padding:0 20px;
+}
+
+.section h2{
+  font-size:22px;
+  margin-bottom:25px;
+}
+
+/* ===== PRODUCTS ===== */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.products h2 {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,.08);
+  transform:translateY(30px);
+  opacity:0;
+  transition:.6s;
+}
+
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.card img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+  height: 88%;
+  border-radius: 10px;
+}
+
+.card span{
+  color:#f29c6b;
+}
+
+/* ===== FEATURE ===== */
+.feature{
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  align-items:center;
+}
+
+.feature img{
+  width:76%;
+  border-radius:40px;
+  height: 80%;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  max-width:1200px;
+  margin:50px auto;
+  text-align:center;
+  font-size:13px;
+  color:#777;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    background:#fff;
+    flex-direction:column;
+    display:none;
+    padding:20px;
+    border-radius:0 0 18px 18px;
+  }
+
+  nav.active{
+    display:flex;
+  }
+
+  nav a{
+    margin:10px 0;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .hero-text{
+    padding:40px;
+  }
+
+  .feature{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* CART ICON */
+.cart-icon{
+  position:relative;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.cart-count{
+  position:absolute;
+  top:-6px;
+  right:-10px;
+  background:#f29c6b;
+  color:#fff;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><H1 style="font-family: Georgia, 'Times New Roman', Times, serif;">MUBSHIY LUXURY</H1></div>
+
+  <div class="menu-btn" id="menuBtn">☰</div>
+
+  <nav id="nav">
+    <a href="HOMEDESSIGN.HTML">Home</a>
+    <a href="SHOP.html">Shop</a>
+    <a href="COLLECTION.HTML">Collections</a>
+    <a href="ABOUT.HTML">About</a>
+     <div class="cart-icon" onclick="goToCart()">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <button class="btn">Get Started</button>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1 style="font-family: Georgia, 'Times New Roman', Times, serif;">Modern Interior Furniture</h1>
+    <p style="font-family: Georgia, 'Times New Roman', Times, serif;">Elegant designs crafted to transform your living space.</p>
+    <button class="btn">Explore</button>
+  </div>
+  <div class="hero-img" id="heroImg"></div>
+</section>
+
+<section class="section">
+  <h2 style="font-family: Georgia, 'Times New Roman', Times, serif;">Popular Products</h2>
+  <div class="products">
+    <div class="card"><img src="IMAGES/PALOR2.jpg"><h2>Palor Design</h2><span></span></div>
+    <div class="card"><img src="IMAGES/KICTHE1.jpg"><h2>Kicthen</h2><span></span></div>
+    <div class="card"><img src="IMAGES/PALOR4.jpg"><h2>Palor Design</h2><span></span></div>
+    <div class="card"><img src="IMAGES/KICTHEN2.jpg"><h2>Kicthen</h2><span></span></div>
+     <div class="card"><img src="IMAGES/PALOR1.jpg"><h2>Palor Design</h2><span></span></div>
+    <div class="card"><img src="IMAGES/PALOR5.jpg"><h2>Kicthen</h2><span></span></div>
+    <div class="card"><img src="IMAGES/PALOR6.jpg"><h2>Palor Design</h2><span></span></div>
+    <div class="card"><img src="IMAGES/PALOR7.jpg"><h2>Kicthen</h2><span></span></div>
+  </div>
+</section>
+
+<section class="section feature">
+  <img src="IMAGES/PALOR1.jpg">
+  <div>
+    <h2 style="font-family: Georgia, 'Times New Roman', Times, serif;">Luxury & Comfort</h2>
+    <p style="font-family: Georgia, 'Times New Roman', Times, serif;">Timeless interior collections made for comfort.</p>
+    <button class="btn" style="font-family: Georgia, 'Times New Roman', Times, serif;">View Collection</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 MUBSHIY LUXURY HOMES — All Rights Reserved
+</footer>
+
+<script>
+/* ===== MOBILE MENU ===== */
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.onclick = () => {
+  nav.classList.toggle("active");
+};
+
+
+
+function goToCart(){
+  window.location.href = "CARTLIST.HTML";
+}
+
+
+/* ===== HERO SLIDER ===== */
+const heroImages = [
+  "https://images.unsplash.com/photo-1586023492125-27b2c045efd7",
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+  "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
+];
+
+let index = 0;
+const heroImg = document.getElementById("heroImg");
+
+function slideHero(){
+  heroImg.style.backgroundImage = `url(${heroImages[index]})`;
+  index = (index + 1) % heroImages.length;
+}
+slideHero();
+setInterval(slideHero, 4000);
+
+/* ===== SCROLL ANIMATION ===== */
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect().top;
+    if(rect < window.innerHeight - 50){
+      card.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
